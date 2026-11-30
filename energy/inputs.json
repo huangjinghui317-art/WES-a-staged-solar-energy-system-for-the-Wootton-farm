@@ -1,0 +1,54 @@
+{
+  "load_kwh": 10056.561899999999,
+  "pv_year1_kwh": 8250.662,
+  "pv_degradation": 0.005,
+  "controller_kwh": 26.28,
+  "survey_kwh": 0.016,
+  "import_price": 0.35,
+  "export_price": 0.05,
+  "supply_aud": 438,
+  "discount_rate": 0.05,
+  "grid_kg_kwh": 0.78,
+  "grid_year10_kg_kwh": 0.3,
+  "cases": [
+    {
+      "option": "A",
+      "capital_aud": 19500,
+      "om_aud": 100,
+      "equipment_tco2e": 1,
+      "first_import_kwh": 10056.561899999999,
+      "first_export_kwh": 0,
+      "a2_ten_year_import_kwh": 100565.61899999999,
+      "weeks": 4,
+      "reserve_h": 0,
+      "reference_lcc_aud": 50833.23024366013,
+      "reference_climate_tco2e": 79.44118281999998
+    },
+    {
+      "option": "B",
+      "capital_aud": 27000,
+      "om_aud": 172,
+      "equipment_tco2e": 7.05,
+      "first_import_kwh": 5986.728571428572,
+      "first_export_kwh": 4180.82,
+      "a2_ten_year_import_kwh": 60302.75897435898,
+      "weeks": 6,
+      "reserve_h": 0,
+      "reference_lcc_aud": 46503.25451972768,
+      "reference_climate_tco2e": 54.291148480000004
+    },
+    {
+      "option": "C",
+      "capital_aud": 34000,
+      "om_aud": 272,
+      "equipment_tco2e": 7.55,
+      "first_import_kwh": 4926.4571428571435,
+      "first_export_kwh": 3002.74,
+      "a2_ten_year_import_kwh": 50618.33846153846,
+      "weeks": 8,
+      "reserve_h": 3.1622776601683795,
+      "reference_lcc_aud": 52058.54438645868,
+      "reference_climate_tco2e": 47.237300479999995
+    }
+  ]
+}

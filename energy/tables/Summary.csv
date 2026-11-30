@@ -1,0 +1,72 @@
+WES A3A supporting calculations,,,,
+Group 2  •  Wootton Energy System  •  Ten-year appraisal in real AUD  •  See Inputs for sources and assumptions.,,,,
+,,,,
+Metric,A · Grid,B · Solar,C · Storage,Units and interpretation
+Capital,19500,27000,34000,"AUD, year zero"
+PV generation,0,8250.662,8250.662,"kWh, year one"
+Farm service load,10056.561899999999,10056.561899999999,10056.561899999999,"kWh, year one, before incremental controls"
+Grid imports,10056.561899999999,6013.0085714285715,4952.737142857143,"kWh, year one"
+Grid exports,0,4180.82,3002.74,"kWh, year one"
+Net operations,4057.7966649999994,2505.5119999999997,2293.321,"AUD, year one"
+Direct solar service share,0,0.40469430497627895,0.40469430497627895,% of farm service demand. Battery delivery excluded.
+Discounted running cost,31333.23024366013,19503.25451972768,18058.544386458678,"AUD, years 1 to 10"
+Life-cycle cost,50833.23024366013,46503.25451972768,52058.54438645868,"AUD, year zero + discounted running cost"
+Ten-year grid imports,100565.61899999999,60565.55897435897,50881.13846153846,kWh
+Grid climate impact,78.44118281999998,47.241136000000004,39.687287999999995,"t CO₂e, ten years"
+Equipment and survey,1,7.0500124799999995,7.5500124799999995,"t CO₂e, upfront"
+Life-cycle climate impact,79.44118281999998,54.291148480000004,47.237300479999995,"t CO₂e, incomplete screening boundary"
+Declining grid factor,55.30543426,39.712834718502236,34.89345891711844,"t CO₂e, alternative grid scenario"
+Reserved backup,0,0,3.1622776601683795,"h, at 0.3 kW, initial capacity"
+Delivery,4,6,8,"weeks, indicative"
+Cost score,0.22056709410189254,1,0,Lower is better
+Climate score,0,0.780962806734686,1,Lower is better
+Backup score,0,0,1,Higher is better
+Delivery score,1,0.5,0,Lower is better
+Weighted sum,0.19925519234585165,0.7342888420204059,0.44999999999999996,A2 weights applied to A3 values
+,,,,
+,,,,
+Decision checks,Value,Unit,,
+B cost advantage over A,4329.975723932454,AUD,,
+Avoided screening impact A to B,25.150034339999976,t CO₂e,,
+Incremental cost per tonne B to C,787.5545187153158,AUD/t CO₂e,,
+Backup weight where C crosses B,0.3381551157426513,share,,
+B capex reconciled to A2 plus survey,0,AUD; zero = pass,,
+B discounted payback (interpolated),5.719579967963579,years,,
+B first-year A2 power-balance check,0.008671428573507,kWh; small source rounding,,
+,,,,
+,,,,
+"B is the base recommendation. If the client specifies a minimum outage service, screen out infeasible options before ranking.",,,,
+The equipment allowances cover grouped stages. The climate totals omit unquantified construction and replacement burdens.,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,
+,,,,

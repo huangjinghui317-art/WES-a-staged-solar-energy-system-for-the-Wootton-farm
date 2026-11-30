@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this repository and the original dataset/methods when using WES."
+type: software
+title: "WES: A Staged Solar Energy System for the Wootton Farm"
+authors:
+  - name: "WES Group 2"
+repository-code: "https://github.com/huangjinghui317-art/WES-a-staged-solar-energy-system-for-the-Wootton-farm"
+url: "https://github.com/huangjinghui317-art/WES-a-staged-solar-energy-system-for-the-Wootton-farm"
+date-released: 2026-11-30
+license: MIT
+abstract: "Open farm-energy concept models, aggregate lifecycle appraisal and reproducible photovoltaic infrared crop classification with Grad-CAM. Original scene/document assets use CC-BY-4.0; see the repository licence map."
+keywords:
+  - photovoltaics
+  - Blender
+  - thermal-imaging
+  - computer-vision
+  - Grad-CAM
+  - sustainable-energy

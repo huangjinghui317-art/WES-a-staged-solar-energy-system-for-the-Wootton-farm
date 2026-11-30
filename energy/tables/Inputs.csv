@@ -1,0 +1,72 @@
+Model inputs and provenance,,,,,
+Blue values are editable. AUD in constant real prices. Energy in kWh. Inputs from A2 are aggregate chart values.,,,,,
+,,,,,
+Driver,Value,Unit,Provenance,,
+Dwelling electricity,9199.989,kWh/yr,A2 report Appendix A and presentation slide 3,,
+Dwelling fraction retained,0.69,share,A2 post-retrofit scenario before hot-water reallocation,,
+Share assigned to hot water,0.23,share,"A2 end-use allocation, prior to COP adjustment",,
+Heat-pump annual COP,3,ratio,"A2 assumption, verify with the selected unit and local climate",,
+Processing shed,2795.237,kWh/yr,A2 presentation chart data,,
+Service shed,208,kWh/yr,A2 twice-weekly operating schedule,,
+Real discount rate,0.05,share,A2 planning assumption,,
+Import tariff,0.35,AUD/kWh,A2 planning assumption,,
+Export tariff,0.05,AUD/kWh,A2 planning assumption,,
+Supply charge,438,AUD/yr,"A2 planning assumption, AUD 1.20 per day",,
+Fixed grid factor,0.78,kg CO₂e/kWh,Original course convention as reported in A2,,
+"Grid factor in year 10, sensitivity",0.3,kg CO₂e/kWh,Declining-factor scenario,,
+PV degradation,0.005,share/yr,A2 planning assumption,,
+Local controller power,3,W,"A3 incremental design allowance, conservatively grid supplied",,
+Survey device energy,0.016,kWh,8 W total incremental draw × 2 hours / 1000,,
+Efficient service load,10056.561899999999,kWh/yr,A2 formula using household and shed assumptions,,
+Annual control load,26.28,kWh/yr,"Continuous allowance × 8,760 hours",,
+B self-consumption fraction,0.4932735492705224,share,A2 first-year direct PV / PV generation,,
+First-year solar generation,8250.662,kWh/yr,A2 report and monthly chart total,,
+Inverter replacement year,8,year,Year-eight stress only,,
+B contingency rate,0.1,share,"Planning allowance, excluded from main LCC until spent",,
+,,,,,
+,,,,,
+A2 source metric,Units,A · Grid,B · Solar,C · Storage,Source
+Year-one import bill,AUD,3519.797,2095.355,1724.26,A2 chart data
+Year-one export credit,AUD,0,209.041,150.137,A2 chart data
+Ten-year grid impact,t CO₂e,78.441187,47.036152,39.482304,A2 chart data
+Capital before A3 survey,AUD,19500,26700,33700,A2 report App. B
+Survey and CV,AUD,0,300,300,A3 programme
+O&M,AUD/yr,100,172,272,A2 report App. B
+Equipment footprint,t CO₂e,1,7,7.5,A2 report App. B
+Added controls footprint,t CO₂e,0,0.05,0.05,A3 screening allowance
+Delivery,weeks,4,6,8,A3 planning assumption
+Starting imports,kWh/yr,10056.561899999999,5986.728571428572,4926.4571428571435,From A2 import bill
+Starting exports,kWh/yr,0,4180.82,3002.74,From A2 export credit
+Ten-year A2 imports,kWh,100565.61899999999,60302.75897435898,50618.33846153846,From A2 grid impact
+Backup at 0.3 kW,hours,0,0,3.1622776601683795,Reserve at start of life
+,,,,,
+,,,,,
+Criterion,Weight,,,,
+LCC,0.45,,,,
+Climate impact,0.3,,,,
+Backup hours,0.15,,,,
+Delivery,0.1,,,,
+Weight check,1,,,,
+,,,,,
+Historical chart conversions always use the A2 scenario tariffs of 0.35 and 0.05 AUD/kWh and its factor of 0.78 kg CO₂e/kWh.,,,,,
+"The original 8,760 hourly records and network and roof surveys are required for a new hourly dispatch run. This workbook uses the available A2 aggregates.",,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,

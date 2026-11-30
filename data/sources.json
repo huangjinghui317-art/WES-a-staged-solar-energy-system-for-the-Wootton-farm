@@ -1,0 +1,71 @@
+{
+  "release_date": "2026-11-30",
+  "sources": [
+    {
+      "id": "raptor-thermal",
+      "title": "InfraredSolarModules",
+      "owner": "Raptor Maps, Inc.",
+      "url": "https://github.com/RaptorMaps/InfraredSolarModules",
+      "commit": "88e2d1febbcefe401c17ec80b8973f36a02a1653",
+      "archive": "2020-02-14_InfraredSolarModules.zip",
+      "sha256": "b82c706bc719b045ac4f8930570d81767a8a170d0998ca3e09283b585db05b5e",
+      "bytes": 15495990,
+      "records": 20000,
+      "license": "MIT",
+      "use": "Training, validation, test and selected real-crop evidence",
+      "redistribution": "Download original archive; retain notice for selected crop portions"
+    },
+    {
+      "id": "corley2025",
+      "title": "Aerial Infrared Health Monitoring of Solar Photovoltaic Farms at Scale",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025W/PBVS/papers/Corley_Aerial_Infrared_Health_Monitoring_of_Solar_Photovoltaic_Farms_at_Scale_CVPRW_2025_paper.pdf",
+      "use": "Research motivation for site-scale thermal inspection",
+      "redistribution": "Link and citation only; no paper PDF or original figure bundled"
+    },
+    {
+      "id": "a2-aggregate",
+      "title": "WES Group 2 A2 report and embedded presentation chart workbooks",
+      "url": null,
+      "use": "Project-authored monthly energy and appraisal aggregates",
+      "redistribution": "Derived aggregates in energy package; original submission not bundled"
+    },
+    {
+      "id": "course-household",
+      "title": "Course-distributed Project Consumption Data workbook, House load A2:Y366",
+      "url": null,
+      "period": "2010-07-01/2011-06-30",
+      "aggregate_kwh": 9199.989,
+      "use": "Historical A2 household baseline",
+      "redistribution": "Raw trace excluded; aggregate with provenance only"
+    },
+    {
+      "id": "sydney-iwec",
+      "title": "Sydney WMO 947670 IWEC weather, ASHRAE / EnergyPlus",
+      "url": "https://energyplus.net/weather",
+      "station": "947670",
+      "use": "Historical A2 weather basis",
+      "redistribution": "Weather file excluded; source reference only"
+    },
+    {
+      "id": "tariffs-costs",
+      "title": "A2 planning tariffs, equipment allowances and A3 programme",
+      "url": null,
+      "use": "Scenario inputs, not live quotations",
+      "redistribution": "Authored input table and formulas included"
+    },
+    {
+      "id": "solar-scenes",
+      "title": "WES simplified equinox geometry and synthetic horizon",
+      "url": "https://midcdmz.nlr.gov/spa/",
+      "use": "Own simplified equations; linked SPA is background only",
+      "redistribution": "Own code and scenarios included; no SPA source bundled"
+    },
+    {
+      "id": "iea-pvps",
+      "title": "IEA PVPS sustainability and LCA methods",
+      "url": "https://iea-pvps.org/research-tasks/pv-sustainability/",
+      "use": "Lifecycle framework; not source of every project inventory value",
+      "redistribution": "Source link only"
+    }
+  ]
+}

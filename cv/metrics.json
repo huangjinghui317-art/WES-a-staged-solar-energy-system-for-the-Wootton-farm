@@ -1,0 +1,460 @@
+{
+  "seed": 25,
+  "mirror": false,
+  "classes": [
+    "Nominal",
+    "Hot cell",
+    "Diode",
+    "Offline",
+    "Other"
+  ],
+  "train": 13631,
+  "val": 3068,
+  "test": 3301,
+  "fingerprints": 16638,
+  "best_epoch": 16,
+  "best_val_f1": 0.7141530021195067,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "loss": 1.2634871577002684,
+      "val_f1": 0.45790435771556626
+    },
+    {
+      "epoch": 2,
+      "loss": 0.9751011599501601,
+      "val_f1": 0.5373615131600229
+    },
+    {
+      "epoch": 3,
+      "loss": 0.8850690518915063,
+      "val_f1": 0.5873736377817289
+    },
+    {
+      "epoch": 4,
+      "loss": 0.8259867961806725,
+      "val_f1": 0.6380017799140862
+    },
+    {
+      "epoch": 5,
+      "loss": 0.7825914728965966,
+      "val_f1": 0.6481871549423754
+    },
+    {
+      "epoch": 6,
+      "loss": 0.7347920175151756,
+      "val_f1": 0.6503693559808917
+    },
+    {
+      "epoch": 7,
+      "loss": 0.7189861958343996,
+      "val_f1": 0.6527807657245394
+    },
+    {
+      "epoch": 8,
+      "loss": 0.6954071725265758,
+      "val_f1": 0.6589709584835786
+    },
+    {
+      "epoch": 9,
+      "loss": 0.6572786132366342,
+      "val_f1": 0.6398139309219995
+    },
+    {
+      "epoch": 10,
+      "loss": 0.6383828264576753,
+      "val_f1": 0.6770779044533289
+    },
+    {
+      "epoch": 11,
+      "loss": 0.6211960898457702,
+      "val_f1": 0.6743866220450607
+    },
+    {
+      "epoch": 12,
+      "loss": 0.599886833217784,
+      "val_f1": 0.6945833807468224
+    },
+    {
+      "epoch": 13,
+      "loss": 0.5831687154069212,
+      "val_f1": 0.7034049764835179
+    },
+    {
+      "epoch": 14,
+      "loss": 0.565923546561491,
+      "val_f1": 0.6962429310603659
+    },
+    {
+      "epoch": 15,
+      "loss": 0.552986801982442,
+      "val_f1": 0.7097002693443568
+    },
+    {
+      "epoch": 16,
+      "loss": 0.5468505940078053,
+      "val_f1": 0.7141530021195067
+    }
+  ],
+  "normalisation": [
+    0.6190041303634644,
+    0.15427644550800323
+  ],
+  "groups": {
+    "No-Anomaly": 0,
+    "Cell": 1,
+    "Cell-Multi": 1,
+    "Hot-Spot": 1,
+    "Hot-Spot-Multi": 1,
+    "Diode": 2,
+    "Diode-Multi": 2,
+    "Offline-Module": 3,
+    "Cracking": 4,
+    "Shadowing": 4,
+    "Soiling": 4,
+    "Vegetation": 4
+  },
+  "train_support": [
+    6813,
+    2451,
+    1254,
+    525,
+    2588
+  ],
+  "val_support": [
+    1492,
+    593,
+    203,
+    143,
+    637
+  ],
+  "test_support": [
+    1695,
+    616,
+    217,
+    159,
+    614
+  ],
+  "params": 17129,
+  "cnn": {
+    "acc": 0.8033929112390185,
+    "macrof1": 0.7291817956014948,
+    "balanced_acc": 0.7203095049661126,
+    "auc": 0.9569541946314888,
+    "matrix": [
+      [
+        1603,
+        22,
+        9,
+        40,
+        21
+      ],
+      [
+        47,
+        396,
+        15,
+        11,
+        147
+      ],
+      [
+        21,
+        8,
+        181,
+        5,
+        2
+      ],
+      [
+        55,
+        5,
+        5,
+        88,
+        6
+      ],
+      [
+        100,
+        114,
+        2,
+        14,
+        384
+      ]
+    ],
+    "per_class": {
+      "Nominal": {
+        "precision": 0.8778751369112815,
+        "recall": 0.9457227138643067,
+        "f1-score": 0.9105367793240556,
+        "support": 1695.0
+      },
+      "Hot cell": {
+        "precision": 0.726605504587156,
+        "recall": 0.6428571428571429,
+        "f1-score": 0.6821705426356589,
+        "support": 616.0
+      },
+      "Diode": {
+        "precision": 0.8537735849056604,
+        "recall": 0.8341013824884793,
+        "f1-score": 0.8438228438228438,
+        "support": 217.0
+      },
+      "Offline": {
+        "precision": 0.5569620253164557,
+        "recall": 0.5534591194968553,
+        "f1-score": 0.555205047318612,
+        "support": 159.0
+      },
+      "Other": {
+        "precision": 0.6857142857142857,
+        "recall": 0.6254071661237784,
+        "f1-score": 0.6541737649063032,
+        "support": 614.0
+      },
+      "accuracy": 0.8033929112390185,
+      "macro avg": {
+        "precision": 0.7401861074869679,
+        "recall": 0.7203095049661126,
+        "f1-score": 0.7291817956014948,
+        "support": 3301.0
+      },
+      "weighted avg": {
+        "precision": 0.796862087024758,
+        "recall": 0.8033929112390185,
+        "f1-score": 0.7987357608311199,
+        "support": 3301.0
+      }
+    }
+  },
+  "baseline": {
+    "acc": 0.5898212662829445,
+    "macrof1": 0.3778391788308346,
+    "balanced_acc": 0.3781602069974939,
+    "auc": 0.7441441937865747,
+    "matrix": [
+      [
+        1641,
+        14,
+        4,
+        2,
+        34
+      ],
+      [
+        457,
+        66,
+        27,
+        2,
+        64
+      ],
+      [
+        75,
+        1,
+        130,
+        2,
+        9
+      ],
+      [
+        132,
+        3,
+        2,
+        8,
+        14
+      ],
+      [
+        420,
+        58,
+        26,
+        8,
+        102
+      ]
+    ],
+    "per_class": {
+      "Nominal": {
+        "precision": 0.6022018348623853,
+        "recall": 0.968141592920354,
+        "f1-score": 0.7425339366515837,
+        "support": 1695.0
+      },
+      "Hot cell": {
+        "precision": 0.4647887323943662,
+        "recall": 0.10714285714285714,
+        "f1-score": 0.1741424802110818,
+        "support": 616.0
+      },
+      "Diode": {
+        "precision": 0.6878306878306878,
+        "recall": 0.5990783410138248,
+        "f1-score": 0.6403940886699507,
+        "support": 217.0
+      },
+      "Offline": {
+        "precision": 0.36363636363636365,
+        "recall": 0.050314465408805034,
+        "f1-score": 0.08839779005524862,
+        "support": 159.0
+      },
+      "Other": {
+        "precision": 0.45739910313901344,
+        "recall": 0.16612377850162866,
+        "f1-score": 0.24372759856630824,
+        "support": 614.0
+      },
+      "accuracy": 0.5898212662829445,
+      "macro avg": {
+        "precision": 0.5151713443725633,
+        "recall": 0.3781602069974939,
+        "f1-score": 0.3778391788308346,
+        "support": 3301.0
+      },
+      "weighted avg": {
+        "precision": 0.5437632413364035,
+        "recall": 0.5898212662829445,
+        "f1-score": 0.5054638902800176,
+        "support": 3301.0
+      }
+    }
+  },
+  "screen": {
+    "threshold": 0.58,
+    "tn": 1579,
+    "fp": 116,
+    "fn": 210,
+    "tp": 1396,
+    "specificity": 0.9315634218289085,
+    "sensitivity": 0.8692403486924035
+  },
+  "subgroups": [
+    {
+      "source": "No-Anomaly",
+      "group": "Nominal",
+      "n": 1695,
+      "recall": 0.9457227138643067,
+      "flag_rate": 0.06843657817109144
+    },
+    {
+      "source": "Cell",
+      "group": "Hot cell",
+      "n": 316,
+      "recall": 0.7531645569620253,
+      "flag_rate": 0.9462025316455697
+    },
+    {
+      "source": "Cell-Multi",
+      "group": "Hot cell",
+      "n": 224,
+      "recall": 0.5446428571428571,
+      "flag_rate": 0.9464285714285714
+    },
+    {
+      "source": "Hot-Spot",
+      "group": "Hot cell",
+      "n": 35,
+      "recall": 0.5142857142857142,
+      "flag_rate": 0.7142857142857143
+    },
+    {
+      "source": "Hot-Spot-Multi",
+      "group": "Hot cell",
+      "n": 41,
+      "recall": 0.43902439024390244,
+      "flag_rate": 0.9024390243902439
+    },
+    {
+      "source": "Diode",
+      "group": "Diode",
+      "n": 186,
+      "recall": 0.8655913978494624,
+      "flag_rate": 0.9086021505376344
+    },
+    {
+      "source": "Diode-Multi",
+      "group": "Diode",
+      "n": 31,
+      "recall": 0.6451612903225806,
+      "flag_rate": 0.967741935483871
+    },
+    {
+      "source": "Offline-Module",
+      "group": "Offline",
+      "n": 159,
+      "recall": 0.5534591194968553,
+      "flag_rate": 0.6540880503144654
+    },
+    {
+      "source": "Cracking",
+      "group": "Other",
+      "n": 143,
+      "recall": 0.7832167832167832,
+      "flag_rate": 0.993006993006993
+    },
+    {
+      "source": "Shadowing",
+      "group": "Other",
+      "n": 174,
+      "recall": 0.43103448275862066,
+      "flag_rate": 0.6149425287356322
+    },
+    {
+      "source": "Soiling",
+      "group": "Other",
+      "n": 33,
+      "recall": 0.45454545454545453,
+      "flag_rate": 0.9696969696969697
+    },
+    {
+      "source": "Vegetation",
+      "group": "Other",
+      "n": 264,
+      "recall": 0.6893939393939394,
+      "flag_rate": 0.9053030303030303
+    }
+  ],
+  "examples": [
+    {
+      "id": "17136",
+      "label": "No-Anomaly",
+      "target": "Nominal",
+      "prediction": "Nominal",
+      "confidence": 0.8732975125312805,
+      "score_flag": 0.12670248746871948
+    },
+    {
+      "id": "5176",
+      "label": "Cell",
+      "target": "Hot cell",
+      "prediction": "Hot cell",
+      "confidence": 0.7472965121269226,
+      "score_flag": 0.999240517616272
+    },
+    {
+      "id": "1700",
+      "label": "Diode",
+      "target": "Diode",
+      "prediction": "Diode",
+      "confidence": 0.9868890047073364,
+      "score_flag": 0.9932817220687866
+    },
+    {
+      "id": "218",
+      "label": "Offline-Module",
+      "target": "Offline",
+      "prediction": "Offline",
+      "confidence": 0.6594883799552917,
+      "score_flag": 0.6698363423347473
+    },
+    {
+      "id": "2908",
+      "label": "Shadowing",
+      "target": "Other",
+      "prediction": "Other",
+      "confidence": 0.6595581769943237,
+      "score_flag": 0.7748308181762695
+    },
+    {
+      "id": "4937",
+      "label": "Cell",
+      "target": "Hot cell",
+      "prediction": "Nominal",
+      "confidence": 0.6570865511894226,
+      "score_flag": 0.3429134488105774
+    }
+  ]
+}

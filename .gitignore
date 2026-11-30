@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.blend1
+*.blend2
+cv/infrared.zip
+cv/raptor_repo.zip
+cv/dataset.npz
+energy/generated/
+generated/
+blender/previews/
+*.log
+*.aux
+*.synctex.gz
