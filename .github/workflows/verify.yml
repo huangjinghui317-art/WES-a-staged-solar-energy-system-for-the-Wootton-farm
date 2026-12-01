@@ -14,3 +14,5 @@ jobs:
         run: python scripts/check_release.py
       - name: Reproduce aggregate energy appraisal
         run: python energy/reproduce.py
+      - name: Verify browser CNN against original held-out outputs
+        run: node apps/pv-inspector/tests/inference.test.mjs

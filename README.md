@@ -24,6 +24,17 @@ WES connects a 6 kWp rooftop solar design to the actual services a farm needs: h
 - [Licensing](#licensing)
 - [Team and citation](#team-and-citation)
 
+## Interactive inspection workbench
+
+[`apps/pv-inspector/`](apps/pv-inspector/) contains the Blender-inspired browser application: upload images, draw component regions, split a grid, run batch classification, compare Grad-CAM/edge views and export JSON/CSV/PNG. Its original CNN weights run directly in a Web Worker; user images stay in browser memory. No backend or API key is required. The classifier accepts grayscale infrared component crops; visible-light/color inputs remain preview-only.
+
+```bash
+python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/pv-inspector/dist
+node apps/pv-inspector/tests/inference.test.mjs
+```
+
+Then open `http://127.0.0.1:4173`. Six real held-out examples are included, with the upstream licence. The JavaScript port matches the original probabilities and Grad-CAM maps to within 1e-6 on these examples. See [the workbench guide](apps/pv-inspector/README.md) for controls, input limits, formulas and reproduction.
+
 ## What is released
 
 | Component | Included material | Entry point |

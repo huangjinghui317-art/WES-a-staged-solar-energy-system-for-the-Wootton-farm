@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202124">
+<meta name="description" content="WES 光伏红外检测工作台。上传组件图像，在浏览器本地执行缺陷分类与 Grad-CAM 分析。">
+<title>WES · PV Inspector</title>
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8M12 13v9"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v11H3V6Z"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 14 8-14 8V4Z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+<symbol id="i-crop" viewBox="0 0 24 24"><path d="M5 2v17h17M2 5h17v17M8 8h8v8H8z"/></symbol>
+<symbol id="i-pointer" viewBox="0 0 24 24"><path d="m5 3 14 10-7 1-4 7L5 3Z"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M7 7h10v10H7z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6M10 15v6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v7m0-12v2"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+</defs></svg>
+<header class="menubar">
+  <a class="brand" href="./" aria-label="WES PV Inspector"><span class="brand-mark"><svg><use href="#i-box"/></svg></span><strong>WES<span>PV INSPECTOR</span></strong><span class="version">1.0</span></a>
+  <div class="menu-wrap"><button class="text-button menu-toggle" data-menu="fileMenu">文件</button><div class="dropdown" id="fileMenu" hidden><button id="menuImport">导入图像 <kbd>⌘ O</kbd></button><button id="menuExport">导出检测报告</button><button id="menuClear">清空工作区</button></div></div>
+  <div class="menu-wrap"><button class="text-button menu-toggle" data-menu="viewMenu">视图</button><div class="dropdown" id="viewMenu" hidden><button id="menuFit">适应窗口 <kbd>F</kbd></button><button id="menuCompare">原图 / 结果对比 <kbd>C</kbd></button><button id="menuFullscreen">全屏工作台</button></div></div>
+  <button class="text-button" id="aboutButton">模型信息</button>
+  <div class="top-spacer"></div>
+  <span class="model-status" id="modelStatus"><span class="status-light"></span><span>模型载入中</span></span>
+  <button class="outline-button" id="exportButton"><svg><use href="#i-download"/></svg>导出</button>
+  <button class="primary-button" id="importButton"><svg><use href="#i-upload"/></svg>导入图像</button>
+  <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" multiple hidden>
+</header>
+<main class="workbench">
+  <aside class="assets-panel">
+    <div class="panel-heading"><svg><use href="#i-folder"/></svg><h2>资产集合</h2><span class="count" id="assetCount">0</span><button class="icon-button" id="addButton" title="添加图像" aria-label="添加图像">+</button></div>
+    <div class="search-field"><svg><use href="#i-search"/></svg><input id="assetSearch" aria-label="搜索图像" placeholder="搜索资产"></div>
+    <div class="asset-tree-label"><svg><use href="#i-chevron"/></svg>INSPECTION SESSION</div>
+    <div id="assetList" class="asset-list"></div>
+    <div class="asset-bottom"><div class="session-summary"><span id="sessionCount">0 个图像</span><span id="sessionFlagCount">0 待复核</span></div><button class="secondary-button full-width" id="batchButton"><svg><use href="#i-play"/></svg>运行全部</button><button class="subtle-button" id="loadExamples">载入示例组件</button></div>
+  </aside>
+  <section class="workspace">
+    <div class="viewport-toolbar"><div class="file-path"><svg><use href="#i-box"/></svg><span id="currentName">未选择图像</span><span class="image-kind" id="imageKind">IR</span></div><div class="view-switch" role="group" aria-label="图像显示模式"><button data-view="original">原图</button><button data-view="overlay" class="active">叠加</button><button data-view="heat">热图</button><button data-view="edge">边缘</button></div><button id="compareButton" class="icon-button" title="原图 / 结果对比 (C)" aria-label="原图结果对比"><svg><use href="#i-layers"/></svg></button></div>
+    <div class="viewport" id="viewport" tabindex="0" aria-label="图像视口，可拖动框选组件，滚轮缩放">
+      <canvas id="sceneCanvas"></canvas>
+      <div class="viewport-corner"><span class="viewport-label">ORTHOGRAPHIC</span><span id="dimensionsLabel">—</span></div>
+      <div class="tools" role="toolbar" aria-label="选区工具"><button data-tool="select" class="active" title="选择 (V)" aria-label="选择"><svg><use href="#i-pointer"/></svg></button><button data-tool="crop" title="框选组件 (R)" aria-label="框选组件"><svg><use href="#i-crop"/></svg></button><button data-tool="pan" title="平移 (H)" aria-label="平移"><svg><use href="#i-move"/></svg></button><div class="tool-separator"></div><button id="gridButton" title="按网格划分组件" aria-label="按网格划分组件"><svg><use href="#i-grid"/></svg></button><button id="fitButton" title="适应窗口 (F)" aria-label="适应窗口"><svg><use href="#i-fit"/></svg></button></div>
+      <div id="inputNotice" class="input-notice" hidden><span id="inputNoticeText"></span><button id="wholeImageButton">整图作为组件</button></div>
+      <div id="emptyState" class="empty-state" hidden><svg><use href="#i-upload"/></svg><h2>导入红外组件图像</h2><p>拖入图像，开始本地检测</p><button class="primary-button" id="emptyImportButton">选择图像</button></div>
+      <div class="view-legend" id="viewLegend"><span>1.0</span><div></div><span>0.0</span></div>
+      <div class="viewport-bottom"><div class="axis-gizmo" aria-hidden="true"><i class="axis-z">Z</i><i class="axis-y">Y</i><i class="axis-x">X</i></div><div class="zoom-control"><button id="zoomOut" aria-label="缩小">−</button><button id="zoomReset" title="重置缩放">100%</button><button id="zoomIn" aria-label="放大">+</button></div></div>
+      <div class="drop-overlay" id="dropOverlay" hidden><svg><use href="#i-upload"/></svg><strong>释放以导入图像</strong></div>
+      <div class="grid-popover" id="gridPopover" hidden><div class="popover-title">组件网格<button class="icon-button" id="closeGrid" aria-label="关闭网格设置"><svg><use href="#i-cross"/></svg></button></div><div class="grid-inputs"><label>列<input id="gridCols" type="number" min="1" max="8" value="3"></label><span>×</span><label>行<input id="gridRows" type="number" min="1" max="8" value="2"></label></div><label class="range-field"><span>组件间隙</span><input id="gridGap" type="range" min="0" max="25" value="4"><output id="gridGapValue">4%</output></label><button class="primary-button full-width" id="applyGrid">应用到当前选区</button></div>
+    </div>
+    <div class="results-panel"><div class="result-tabs"><button class="active" data-result-tab="regions"><svg><use href="#i-grid"/></svg>组件结果<span id="regionCount" class="count">0</span></button><button data-result-tab="history"><svg><use href="#i-clock"/></svg>运行记录</button><div class="top-spacer"></div><button class="icon-button" id="deleteRegion" title="删除选中组件" aria-label="删除选中组件"><svg><use href="#i-trash"/></svg></button></div><div class="result-table-wrap"><table class="result-table"><thead><tr><th>组件</th><th>识别类别</th><th>异常评分</th><th>状态</th></tr></thead><tbody id="resultRows"></tbody></table><div class="history-list" id="historyList" hidden></div></div></div>
+  </section>
+  <aside class="inspector-panel">
+    <div class="panel-heading"><svg><use href="#i-settings"/></svg><h2>检测属性</h2><span class="heading-meta">CPU</span></div>
+    <section class="inspector-section result-summary"><div class="section-title"><span>当前组件</span><span class="mono" id="selectionId">—</span></div><div class="prediction-line"><h1 id="predictionTitle">等待分析</h1><span class="result-state" id="resultState">READY</span></div><div class="score-strip"><div><span>异常评分</span><strong id="anomalyScore">—<small>/ 1</small></strong></div><div><span>分类置信度</span><strong id="classConfidence">—<small>%</small></strong></div></div></section>
+    <section class="inspector-section"><div class="section-title">类别分布<span class="heading-meta">SOFTMAX</span></div><div id="classBars" class="class-bars"></div></section>
+    <section class="inspector-section"><div class="section-title">推理设置<span class="heading-meta">CompactCNN</span></div><label class="select-field"><span>输入类型</span><select id="inputType" aria-label="输入类型"><option value="ir">红外 · 灰度</option><option value="color">彩色 / 可见光</option></select></label><label class="range-field"><span>复核阈值</span><input id="thresholdRange" type="range" min="5" max="95" value="58"><output id="thresholdValue">0.58</output></label><label class="range-field"><span>热图强度</span><input id="opacityRange" type="range" min="10" max="90" value="58"><output id="opacityValue">58%</output></label><label class="switch-field"><span>组件边界</span><input id="showBounds" type="checkbox" checked><span class="toggle"></span></label><label class="switch-field"><span>低置信度复核</span><input id="reviewUncertain" type="checkbox" checked><span class="toggle"></span></label></section>
+    <div class="run-section"><button class="primary-button full-width run-button" id="runButton"><svg><use href="#i-play"/></svg><span>分析当前组件</span><kbd>Space</kbd></button><div class="run-metadata"><span id="inputShape">输入 40 × 24</span><span id="latency">— ms</span></div></div>
+    <section class="model-footer"><div class="model-heading"><svg><use href="#i-box"/></svg><strong>WES CompactCNN</strong><span class="model-version">v1</span></div><div class="model-details"><span>17.1K 参数</span><span>5 类</span><span>本地运行</span></div></section>
+  </aside>
+</main>
+<footer class="statusbar"><span id="statusMessage"><span class="status-light"></span>工作区就绪</span><span class="statusbar-right"><span id="assetSize">—</span><span>WES / THERMAL INSPECTION</span><button id="privacyButton"><svg><use href="#i-info"/></svg>本地会话</button></span></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="aboutDialog"><div class="dialog-header"><span class="dialog-kicker">MODEL CARD / 01</span><button class="icon-button close-dialog" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></div><h2>让热异常<br><span>变得可检查。</span></h2><p>CompactCNN 对灰度红外组件进行五类分类，Grad-CAM 显示模型关注区域。上传图像、选区和结果均留在当前浏览器会话中。</p><div class="about-metrics"><div><strong>80.3<small>%</small></strong><span>五类准确率</span></div><div><strong>0.957</strong><span>异常 ROC-AUC</span></div><div><strong>3,301</strong><span>公开测试组件</span></div></div><p class="dialog-note">数据：Raptor Maps InfraredSolarModules。热图是分类解释，不是温度或精确缺陷掩膜。可见光照片不进入红外分类。选区和网格由用户指定，未运行自动组件检测器；复核标记不等于故障确诊。</p><a class="source-link" href="https://github.com/huangjinghui317-art/WES-a-staged-solar-energy-system-for-the-Wootton-farm" target="_blank" rel="noreferrer">源代码与数据出处</a><a class="source-link license-link" href="./assets/RaptorMaps-MIT.txt" target="_blank" rel="noreferrer">数据许可</a></dialog>
+<dialog id="exportDialog"><div class="dialog-header"><span class="dialog-kicker">EXPORT / SESSION</span><button class="icon-button close-dialog" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></div><h2>导出检测结果</h2><p>选择当前会话的导出格式。</p><div class="export-options"><button data-export="json"><svg><use href="#i-box"/></svg><strong>完整报告</strong><span>JSON · 类别、评分、选区与模型信息</span></button><button data-export="csv"><svg><use href="#i-grid"/></svg><strong>组件清单</strong><span>CSV · 可在 Excel 中继续分析</span></button><button data-export="png"><svg><use href="#i-eye"/></svg><strong>当前检测视图</strong><span>PNG · 原图与结果叠加</span></button></div></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>
